@@ -197,13 +197,14 @@
     <li><a href="#marcha" data-i18n="nav.progress">En marcha</a></li>
     <li><a href="#como" data-i18n="nav.how">Cómo funciona</a></li>
     <li><a href="#ideacion" data-i18n="nav.ideation">En ideación</a></li>
+    <li><a href="txirrin/" data-i18n="nav.txirrin">🚲 Txirrin</a></li>
     <li><button id="lang-toggle" onclick="toggleLang()">EN</button></li>
   </ul>
 </nav>
 
 <div class="hero">
   <h1 data-i18n="hero.title">Ni público, ni privado, son bienes comunales</h1>
-  <p data-i18n="hero.sub"> uso asequible (precio de coste) * retorno a la inversión (sin deuda ni equity) * gobernanza colectiva</p>
+  <p data-i18n="hero.sub">uso asequible (precio de coste) * retorno a la inversión (sin deuda ni equity) * gobernanza colectiva</p>
 </div>
 
 <!-- DESCRIPCIÓN GENERAL -->
@@ -223,7 +224,7 @@
     <div class="role-card">
       <div class="emoji">💰</div>
       <h3 data-i18n="role.invest.title">Invierte</h3>
-      <p data-i18n="role.invest.desc">Financia bienes comunales con gran demanda. Compra bonos de uso con descuento y véndelos al precio que elijas y cuando quieras en el <a href="#marcha" data-i18n="role.invest.market">mercado</a>.</p>
+      <p data-i18n="role.invest.desc">Financia bienes comunales con gran demanda. Compra bonos de uso con descuento y véndelos al precio que elijas y cuando quieras en el <a href="#marcha">mercado</a>.</p>
       <a href="#financiacion" class="btn btn-primary" data-i18n="role.invest.btn">Ver proyectos</a>
     </div>
     <div class="role-card">
@@ -442,6 +443,7 @@
     <div class="acciones">
       <a href="#" class="btn btn-outline btn-sm" data-i18n="marcha.more">Saber más</a>
       <a href="#" class="btn btn-outline btn-sm" data-i18n="marcha.contact">Contacto</a>
+      <a href="txirrin/" class="btn btn-outline btn-sm" target="_blank" data-i18n="marcha.p4.report">📊 Txirrin — Txosten</a>
     </div>
     <div class="bonos-header" data-i18n="marcha.bonds">Bonos disponibles</div>
     <table class="bono-table">
@@ -701,8 +703,9 @@ function switchTab(name, btn) {
   btn.classList.add('active');
 }
 
-// ─── LANGUAGE TOGGLE ───
+// ─── LANGUAGE TOGGLE (ES → EN → EU) ───
 let currentLang = 'es';
+const langOrder = ['es', 'en', 'eu'];
 
 const T = {
   es: {
@@ -710,16 +713,16 @@ const T = {
     "nav.progress": "En marcha",
     "nav.how": "Cómo funciona",
     "nav.ideation": "En ideación",
-    "hero.title": "Ni público, ni privado, sin bienes comunales",
-    "hero.sub": "acceso/use asequible (precio de coste) * retorno a la inversión (sin deuda ni equity) * gobernanza colectiva",
+    "nav.txirrin": "🚲 Txirrin",
+    "hero.title": "Ni público, ni privado, son bienes comunales",
+    "hero.sub": "uso asequible (precio de coste) * retorno a la inversión (sin deuda ni equity) * gobernanza colectiva",
     "model.title": "¿Qué es Común?",
     "model.p1a": "Común",
     "model.p1b": "es la plataforma para poner bienes comunes —viviendas, huertas, talleres, energía— en propiedad comunitaria permanente, financiados de forma no extractiva.",
     "model.p2a": "Gobernanza por consentimiento",
     "model.p2b": "de todas las personas participantes: usuarias, inversoras y administradoras.",
     "role.invest.title": "Invierte",
-    "role.invest.desc": "Financia bienes comunales con gran demanda. Compra bonos de uso con descuento y véndelos al precio que elijas y cuando quieras en el <a href=\"#marcha\" data-i18n=\"role.invest.market\">mercado</a>.",
-    "role.invest.market": "mercado",
+    "role.invest.desc": "Financia bienes comunales con gran demanda. Compra bonos de uso con descuento y véndelos al precio que elijas y cuando quieras en el <a href=\"#marcha\">mercado</a>.",
     "role.invest.btn": "Ver proyectos",
     "role.user.title": "Usuarias",
     "role.user.desc": "Acceso ilimitado a bienes comunales (vivienda, energía, coworking, trastero) de calidad y asequibles.",
@@ -766,317 +769,4 @@ const T = {
     "marcha.p1.u2": "2 m²/mes de uso",
     "marcha.p2.title": "☀️ Solar Comunitario La Cañada",
     "marcha.p2.meta": "Sevilla · 48 paneles · 24 kW · En el común desde 2024",
-    "marcha.p2.desc": "Energía solar comunitaria. Los bonos están denominados en kW de capacidad instalada y dan derecho a la energía generada (~1 200 kWh/año por kW ≈ 240 €/año a 0,2 €/kWh). La infraestructura es propiedad de la comunidad.",
-    "marcha.p2.u": "1 kW (~1 200 kWh/año)",
-    "marcha.p3.title": "🏢 Coworking Barrio Sur",
-    "marcha.p3.meta": "Valencia · 80 m² · 20 puestos · En el común desde 2026",
-    "marcha.p3.desc": "Espacio de trabajo comunitario. Bonos denominados en horas de uso por semana. El espacio no se vende fuera del común.",
-    "marcha.p3.u": "4 h/semana",
-    "marcha.p3.u2": "8 h/semana",
-    "marcha.p4.title": "🚲 Taller Común de Bicis",
-    "marcha.p4.meta": "Bilbao · 60 m² · Herramientas completas · En el común desde 2025",
-    "marcha.p4.desc": "Taller de reparaciones comunitario. Bonos por horas de uso del espacio y herramientas.",
-    "marcha.p4.u": "6 h/mes",
-    "marcha.more": "Saber más",
-    "marcha.contact": "Contacto",
-    "marcha.bonds": "Bonos disponibles",
-    "tbl.bond": "Bono",
-    "tbl.unit": "Unidad de uso",
-    "tbl.investor": "Inversor",
-    "tbl.price": "Precio",
-    "tbl.disc": "Descuento",
-    "tbl.buy": "Comprar",
-    "tbl.1bond": "1 bono",
-    "tbl.2bonds": "2 bonos",
-    "vac.title": "Vacantes para administradoras",
-    "vac.sub": "Proyectos en marcha que buscan personas para gestionar su día a día. Trabaja para el común y disfruta la vida comunal.",
-    "vac.c1.title": "🏠 Vivienda Común del Norte",
-    "vac.c1.meta": "Madrid · 85 m² · 3 habitaciones",
-    "vac.c1.role": "Rol: Coordinadora de mantenimiento y comunidad (4 h/sem)",
-    "vac.c2.title": "☀️ Solar Comunitario La Cañada",
-    "vac.c2.meta": "Sevilla · 48 paneles · 24 kW",
-    "vac.c2.role": "Rol: Técnica de monitorización y facturación (6 h/sem)",
-    "vac.c3.title": "🏢 Coworking Barrio Sur",
-    "vac.c3.meta": "Valencia · 80 m² · 20 puestos",
-    "vac.c3.role": "Rol: Gestora de espacio y comunidad (10 h/sem)",
-    "vac.c4.title": "🚲 Taller Común de Bicis",
-    "vac.c4.meta": "Bilbao · 60 m² · Herramientas completas",
-    "vac.c4.role": "Rol: Coordinadora de reservas y mantenimiento (5 h/sem)",
-    "vac.apply": "Postular",
-    "how.title": "Cómo funciona",
-    "how.sub": "No es deuda. No es equity. Es un derecho de uso permanente, transferible, sin vencimiento.",
-    "how.tab1": "💰 Inversores",
-    "how.tab2": "🔑 Usuarias",
-    "how.tab3": "⚙️ Admins",
-    "how.i1.t": "Elige un proyecto",
-    "how.i1.d": "Viviendas, energía, espacios de trabajo, talleres, trasteros — bienes en propiedad comunitaria permanente.",
-    "how.i2.t": "Compra bonos con descuento",
-    "how.i2.d": "Cada bono da una cuota de uso del bien. Se emiten con descuento (máx. 10%) según el riesgo y el momento.",
-    "how.i3.t": "Usa y participa",
-    "how.i3.d": "Accede al bien según tu cuota. Participas en la gobernanza por consentimiento: usuarias, inversoras y administradoras.",
-    "how.i4.t": "Transfiere o conserva",
-    "how.i4.d": "Los bonos no vencen. Puedes transferirlos a otro miembro o conservarlos como almacén de valor. El bien nunca sale del común.",
-    "how.u1.t": "Elige el proyecto (o créalo)",
-    "how.u1.d": "Explora los bienes comunales en marcha o en financiación, o propón uno nuevo desde \"En ideación\".",
-    "how.u2.t": "Conecta con el grupo y conócelo",
-    "how.u2.d": "Conoce a las personas que ya forman parte: usuarias, inversoras y administradoras. La gobernanza es por consentimiento.",
-    "how.u3.t": "Compra bonos en el mercado o paga con €",
-    "how.u3.d": "Adquiere bonos de uso en el mercado secundario o paga directamente en euros. Tu cuota de uso queda garantizada.",
-    "how.u4.t": "Disfruta de la vida comunal",
-    "how.u4.d": "Accede al bien, participa en las decisiones colectivas y vive en comunidad. Sin vencimiento, para siempre.",
-    "how.a1.t": "Explora vacantes",
-    "how.a1.d": "Mira qué proyectos en marcha buscan administradoras: coordinación, mantenimiento, gestión de reservas, facturación…",
-    "how.a2.t": "Trabaja para el común y disfruta la vida comunal",
-    "how.a2.d": "Trabaja para un bien comunal manteniéndolo y gestionando su día a día. A cambio, acceso al bien y vida en comunidad.",
-    "idea.title": "En ideación",
-    "idea.sub": "Bienes comunales propuestos por la comunidad. Indica tu interés o contacta con quien lo propuso.",
-    "idea.c1.title": "🌱 Huerta Comunitaria Las Rosas",
-    "idea.c1.meta": "Getafe · 500 m² · 20 parcelas individuales + huerto común",
-    "idea.c1.desc": "Parcelas de cultivo individuales y un huerto compartido. Acceso a herramientas, compostaje y sistema de riego por goteo.",
-    "idea.c1.by": "Propuesto por: Lucía M. · hace 2 semanas",
-    "idea.c1.contact": "Contactar a Lucía",
-    "idea.c2.title": "🏊 Piscina Comunitaria El Sol",
-    "idea.c2.meta": "Cádiz · 25 m × 12 m · Solar municipal en desuso",
-    "idea.c2.desc": "Piscina de baño libre gestionada por la comunidad. Sin horarios restrictivos, con zona de sombra y vestuarios.",
-    "idea.c2.by": "Propuesto por: Andrés T. · hace 1 mes",
-    "idea.c2.contact": "Contactar a Andrés",
-    "idea.c3.title": "🧵 Taller de Telar y Costura",
-    "idea.c3.meta": "Ourense · 40 m² · 4 telares, 6 máquinas de coser industrial",
-    "idea.c3.desc": "Espacio para costura, sastrería y tejido. Materiales base incluidos (hilos, botones, telas de descarte). Ideal para quien quiere aprender o producir.",
-    "idea.c3.by": "Propuesto por: Marta R. · hace 3 semanas",
-    "idea.c3.contact": "Contactar a Marta",
-    "idea.c4.title": "📚 Librería y Sala de Lectura Común",
-    "idea.c4.meta": "A Coruña · 60 m² · ~800 libros + sala de lectura con 12 plazas",
-    "idea.c4.desc": "Biblioteca comunitaria de préstamo + sala de lectura silenciosa. Los libros son de la comunidad: aportas y te llevas.",
-    "idea.c4.by": "Propuesto por: Jorge P. · hace 5 días",
-    "idea.c4.contact": "Contactar a Jorge",
-    "idea.interested": "Me interesa",
-    "form.title": "Propón un bien comunal",
-    "form.desc": "Cuéntanos qué tipo de bien comunal necesitas en tu vida y dónde. Se publica de forma abierta para que otras personas se sumen.",
-    "form.type": "Tipo de bien",
-    "form.select": "Selecciona…",
-    "form.opt1": "Vivienda",
-    "form.opt2": "Energía (solar, eólica…)",
-    "form.opt3": "Coworking / espacio de trabajo",
-    "form.opt4": "Trastero / almacenaje",
-    "form.opt5": "Taller / herramientas",
-    "form.opt6": "Cocina comunitaria",
-    "form.opt7": "Huerta / espacio verde",
-    "form.opt8": "Material compartido (montaña, bici…)",
-    "form.opt9": "Piscina / espacio deportivo",
-    "form.opt10": "Biblioteca / sala de lectura",
-    "form.opt11": "Otro",
-    "form.where": "¿Dónde? (ciudad / barrio)",
-    "form.need": "¿Qué necesitas? (opcional)",
-    "form.name": "Tu nombre (público)",
-    "form.contact": "Contacto (email o Telegram, opcional)",
-    "form.submit": "Publicar mi propuesta",
-    "footer.p1": "Común · Mockup conceptual · No es un producto financiero real",
-    "footer.p2": "Inspirado en Stroud Housing Commons, Use-Credit Obligations (Chris Cook / Island Power) y Mutual Credit Services."
-  },
-  en: {
-    "nav.fund": "Funding",
-    "nav.progress": "In progress",
-    "nav.how": "How it works",
-    "nav.ideation": "Ideation",
-    "hero.title": "Neither public nor private, just commons",
-    "hero.sub": "affordable access (cost price) * return on investment (no debt, no equity) * collective governance",
-    "model.title": "What is Común?",
-    "model.p1a": "Común",
-    "model.p1b": "is the platform to put commons —housing, gardens, workshops, energy— into permanent community ownership, funded in a non-extractive way.",
-    "model.p2a": "Consent-based governance",
-    "model.p2b": "of all participants: users, investors, and administrators.",
-    "role.invest.title": "Invest",
-    "role.invest.desc": "Fund high-demand commons. Buy use bonds at a discount and sell them at your chosen price whenever you want on the <a href=\"#marcha\" data-i18n=\"role.invest.market\">market</a>.",
-    "role.invest.market": "market",
-    "role.invest.btn": "View projects",
-    "role.user.title": "Users",
-    "role.user.desc": "Unlimited access to quality, affordable commons (housing, energy, coworking, storage).",
-    "role.user.btn": "View projects in progress",
-    "role.admin.title": "Manage",
-    "role.admin.desc": "Work for the commons by maintaining and managing its day-to-day.",
-    "role.admin.btn": "Browse vacancies",
-    "groups.title": "Want to launch your commons?",
-    "groups.desc": "If you already have a group, association, or community with an asset in mind —a home, a plot, a space, a lot—, we can help you structure it as a use-bond project and fund it with the community.",
-    "groups.btn": "Create my commons",
-    "fund.title": "Projects in funding",
-    "fund.sub": "Bonds available before the asset enters use. The discount depends on timing and risk.",
-    "fund.c1.title": "Community Storage El Rastro",
-    "fund.c1.meta": "Madrid · 200 m² · 60 storage units (1–6 m²)",
-    "fund.c1.progress": "35% funded · 85 bonds issued",
-    "fund.c1.price": "€400 / bond (1 m² storage)",
-    "fund.c1.disc": "Discount: −10%",
-    "fund.c1.use": "Use: 1 m² of storage",
-    "fund.c2.title": "Mountain Gear Library",
-    "fund.c2.meta": "Granada · 50 m² · ~200 items (tents, crampons, harnesses…)",
-    "fund.c2.progress": "52% funded · 40 bonds issued",
-    "fund.c2.price": "€600 / bond (unlimited access)",
-    "fund.c2.disc": "Discount: −10%",
-    "fund.c2.use": "Use: unlimited gear lending",
-    "fund.c3.title": "Common Climbing Wall",
-    "fund.c3.meta": "Zaragoza · 120 m² · 15 m wall · 80 routes",
-    "fund.c3.progress": "22% funded · 150 bonds issued",
-    "fund.c3.price": "€1,000 / bond (8 h/month climbing)",
-    "fund.c3.disc": "Discount: −10%",
-    "fund.c3.use": "Use: 8 h/month",
-    "fund.c4.title": "Community Kitchen La Huerta",
-    "fund.c4.meta": "Málaga · 40 m² · Full equipment · 6 burners",
-    "fund.c4.progress": "68% funded · 90 bonds issued",
-    "fund.c4.price": "€500 / bond (2 h/week cooking)",
-    "fund.c4.disc": "Discount: −10%",
-    "fund.c4.use": "Use: 2 h/week",
-    "fund.btn": "Fund",
-    "marcha.title": "Projects in progress",
-    "marcha.sub": "Assets already in community use. The bond market allows transferring use rights.",
-    "marcha.p1.title": "🏠 Northern Commons Housing",
-    "marcha.p1.meta": "Madrid · 85 m² · 3 bedrooms · In the commons since 2025",
-    "marcha.p1.desc": "Housing in permanent community ownership. The use fee decreases progressively as bonds are repaid, down to a minimum maintenance level.",
-    "marcha.p1.u1": "1 m²/month use",
-    "marcha.p1.u2": "2 m²/month use",
-    "marcha.p2.title": "☀️ Community Solar La Cañada",
-    "marcha.p2.meta": "Seville · 48 panels · 24 kW · In the commons since 2024",
-    "marcha.p2.desc": "Community solar energy. Bonds are denominated in kW of installed capacity and entitle the holder to the energy generated (~1,200 kWh/year per kW ≈ €240/year at €0.2/kWh). The infrastructure is community-owned.",
-    "marcha.p2.u": "1 kW (~1,200 kWh/year)",
-    "marcha.p3.title": "🏢 Coworking Barrio Sur",
-    "marcha.p3.meta": "Valencia · 80 m² · 20 desks · In the commons since 2026",
-    "marcha.p3.desc": "Community workspace. Bonds denominated in hours of use per week. The space is never sold outside the commons.",
-    "marcha.p3.u": "4 h/week",
-    "marcha.p3.u2": "8 h/week",
-    "marcha.p4.title": "🚲 Common Bike Workshop",
-    "marcha.p4.meta": "Bilbao · 60 m² · Full toolset · In the commons since 2025",
-    "marcha.p4.desc": "Community repair workshop. Bonds by hours of use of the space and tools.",
-    "marcha.p4.u": "6 h/month",
-    "marcha.more": "Learn more",
-    "marcha.contact": "Contact",
-    "marcha.bonds": "Available bonds",
-    "tbl.bond": "Bond",
-    "tbl.unit": "Use unit",
-    "tbl.investor": "Investor",
-    "tbl.price": "Price",
-    "tbl.disc": "Discount",
-    "tbl.buy": "Buy",
-    "tbl.1bond": "1 bond",
-    "tbl.2bonds": "2 bonds",
-    "vac.title": "Vacancies for managers",
-    "vac.sub": "Projects in progress looking for people to manage their day-to-day. Work for the commons and enjoy communal life.",
-    "vac.c1.title": "🏠 Northern Commons Housing",
-    "vac.c1.meta": "Madrid · 85 m² · 3 bedrooms",
-    "vac.c1.role": "Role: Maintenance & community coordinator (4 h/week)",
-    "vac.c2.title": "☀️ Community Solar La Cañada",
-    "vac.c2.meta": "Seville · 48 panels · 24 kW",
-    "vac.c2.role": "Role: Monitoring & billing technician (6 h/week)",
-    "vac.c3.title": "🏢 Coworking Barrio Sur",
-    "vac.c3.meta": "Valencia · 80 m² · 20 desks",
-    "vac.c3.role": "Role: Space & community manager (10 h/week)",
-    "vac.c4.title": "🚲 Common Bike Workshop",
-    "vac.c4.meta": "Bilbao · 60 m² · Full toolset",
-    "vac.c4.role": "Role: Booking & maintenance coordinator (5 h/week)",
-    "vac.apply": "Apply",
-    "how.title": "How it works",
-    "how.sub": "Not debt. Not equity. A permanent, transferable use right, with no expiry.",
-    "how.tab1": "💰 Investors",
-    "how.tab2": "🔑 Users",
-    "how.tab3": "⚙️ Admins",
-    "how.i1.t": "Pick a project",
-    "how.i1.d": "Housing, energy, workspaces, workshops, storage — assets in permanent community ownership.",
-    "how.i2.t": "Buy bonds at a discount",
-    "how.i2.d": "Each bond grants a share of use of the asset. Issued at a discount (max 10%) depending on risk and timing.",
-    "how.i3.t": "Use and participate",
-    "how.i3.d": "Access the asset according to your share. You participate in consent-based governance: users, investors, and administrators.",
-    "how.i4.t": "Transfer or hold",
-    "how.i4.d": "Bonds never expire. You can transfer them to another member or hold them as a store of value. The asset never leaves the commons.",
-    "how.u1.t": "Pick a project (or create one)",
-    "how.u1.d": "Explore commons in progress or in funding, or propose a new one from \"Ideation\".",
-    "how.u2.t": "Connect with the group and get to know them",
-    "how.u2.d": "Meet the people already involved: users, investors, and administrators. Governance is by consent.",
-    "how.u3.t": "Buy bonds on the market or pay in €",
-    "how.u3.d": "Acquire use bonds on the secondary market or pay directly in euros. Your use share is guaranteed.",
-    "how.u4.t": "Enjoy communal life",
-    "how.u4.d": "Access the asset, participate in collective decisions, and live in community. No expiry, forever.",
-    "how.a1.t": "Browse vacancies",
-    "how.a1.d": "See which projects in progress are looking for managers: coordination, maintenance, booking management, billing…",
-    "how.a2.t": "Work for the commons and enjoy communal life",
-    "how.a2.d": "Work for a common asset by maintaining and managing its day-to-day. In return, access to the asset and community life.",
-    "idea.title": "In ideation",
-    "idea.sub": "Commons proposed by the community. Show your interest or contact the proposer.",
-    "idea.c1.title": "🌱 Community Garden Las Rosas",
-    "idea.c1.meta": "Getafe · 500 m² · 20 individual plots + shared garden",
-    "idea.c1.desc": "Individual growing plots and a shared garden. Access to tools, composting, and drip irrigation.",
-    "idea.c1.by": "Proposed by: Lucía M. · 2 weeks ago",
-    "idea.c1.contact": "Contact Lucía",
-    "idea.c2.title": "🏊 Community Pool El Sol",
-    "idea.c2.meta": "Cádiz · 25 m × 12 m · Unused municipal lot",
-    "idea.c2.desc": "Free-swimming pool managed by the community. No restrictive hours, with shade area and changing rooms.",
-    "idea.c2.by": "Proposed by: Andrés T. · 1 month ago",
-    "idea.c2.contact": "Contact Andrés",
-    "idea.c3.title": "🧵 Loom & Sewing Workshop",
-    "idea.c3.meta": "Ourense · 40 m² · 4 looms, 6 industrial sewing machines",
-    "idea.c3.desc": "Space for sewing, tailoring, and weaving. Basic materials included (threads, buttons, scrap fabrics). Ideal for those who want to learn or produce.",
-    "idea.c3.by": "Proposed by: Marta R. · 3 weeks ago",
-    "idea.c3.contact": "Contact Marta",
-    "idea.c4.title": "📚 Common Bookshop & Reading Room",
-    "idea.c4.meta": "A Coruña · 60 m² · ~800 books + reading room with 12 seats",
-    "idea.c4.desc": "Community lending library + silent reading room. The books belong to the community: you contribute and you take.",
-    "idea.c4.by": "Proposed by: Jorge P. · 5 days ago",
-    "idea.c4.contact": "Contact Jorge",
-    "idea.interested": "I'm interested",
-    "form.title": "Propose a common asset",
-    "form.desc": "Tell us what type of common asset you need in your life and where. It's published openly so others can join in.",
-    "form.type": "Type of asset",
-    "form.select": "Select…",
-    "form.opt1": "Housing",
-    "form.opt2": "Energy (solar, wind…)",
-    "form.opt3": "Coworking / workspace",
-    "form.opt4": "Storage",
-    "form.opt5": "Workshop / tools",
-    "form.opt6": "Community kitchen",
-    "form.opt7": "Garden / green space",
-    "form.opt8": "Shared equipment (mountain, bike…)",
-    "form.opt9": "Pool / sports space",
-    "form.opt10": "Library / reading room",
-    "form.opt11": "Other",
-    "form.where": "Where? (city / neighbourhood)",
-    "form.need": "What do you need? (optional)",
-    "form.name": "Your name (public)",
-    "form.contact": "Contact (email or Telegram, optional)",
-    "form.submit": "Publish my proposal",
-    "footer.p1": "Común · Conceptual mockup · Not a real financial product",
-    "footer.p2": "Inspired by Stroud Housing Commons, Use-Credit Obligations (Chris Cook / Island Power), and Mutual Credit Services."
-  }
-};
-
-function toggleLang() {
-  currentLang = currentLang === 'es' ? 'en' : 'es';
-  document.getElementById('lang-toggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
-  document.documentElement.lang = currentLang;
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (T[currentLang][key]) {
-      // Use innerHTML for elements containing nested HTML (links)
-      if (T[currentLang][key].includes('<')) {
-        el.innerHTML = T[currentLang][key];
-      } else {
-        el.textContent = T[currentLang][key];
-      }
-    }
-  });
-
-  // Update placeholders
-  const placeholders = currentLang === 'en'
-    ? { where: "E.g.: London, Shoreditch", need: "Briefly describe the asset you need, the size, the frequency of use…", name: "Your name or alias", contact: "So the group can contact you" }
-    : { where: "Ej: Madrid, Lavapiés", need: "Describe brevemente el bien que necesitas, el tamaño, la frecuencia de uso…", name: "Tu nombre o alias", contact: "Para que el grupo pueda contactarte" };
-
-  const form = document.querySelector('.ideacion-form');
-  if (form) {
-    const inputs = form.querySelectorAll('input, textarea');
-    inputs[0].placeholder = placeholders.where;
-    inputs[1].placeholder = placeholders.need;
-    inputs[2].placeholder = placeholders.name;
-    inputs[3].placeholder = placeholders.contact;
-  }
-}
-</script>
-
-</body>
-</html>   
+    "marcha.p2.desc": "Energía solar comunitaria. Los bonos están denominados en kW de capacidad instalada y dan derecho a la energía generada (~1 200 kWh/año por kW ≈ 240 €/año a 0,2 €/kWh).   
