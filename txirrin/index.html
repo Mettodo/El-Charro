@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Txirrin — Txosten Urtekoa</title>
+<style>
+  :root {
+    --primary: #1a6b5a;
+    --primary-light: #e8f5f1;
+    --accent: #f4a261;
+    --dark: #2d3436;
+    --gray: #636e72;
+    --light: #f9fafb;
+    --white: #fff;
+    --border: #e0e0e0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--dark); background: var(--light); line-height: 1.5; }
+  .infographic { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+
+  .header { text-align: center; padding: 2rem 0; border-bottom: 3px solid var(--primary); margin-bottom: 1.5rem; }
+  .header h1 { font-size: 2.2rem; color: var(--primary); }
+
+  /* Language toggle */
+  .lang-toggle { display: flex; justify-content: center; gap: 0.3rem; margin-bottom: 1rem; }
+  .lang-btn {
+    padding: 0.3rem 0.8rem; border-radius: 14px; font-size: 0.8rem; font-weight: 600;
+    background: var(--white); border: 2px solid var(--border); color: var(--gray);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .lang-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+  .year-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-bottom: 2rem; }
+  .year-tab {
+    padding: 0.5rem 1.2rem; border-radius: 20px;
+    background: var(--white); border: 2px solid var(--border);
+    cursor: pointer; font-size: 0.9rem; font-weight: 600;
+    color: var(--gray); transition: all 0.2s;
+  }
+  .year-tab:hover { border-color: var(--primary); color: var(--primary); }
+  .year-tab.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+  .year-panel { display: none; }
+  .year-panel.active { display: block; }
+
+  .section { margin-bottom: 2rem; }
+  .section-title {
+    font-size: 1.3rem; font-weight: 700; color: var(--primary);
+    padding-bottom: 0.4rem; border-bottom: 2px solid var(--primary-light);
+    margin-bottom: 1rem;
+  }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; }
+  .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; text-align: center; }
+  .stat-card .label { font-size: 0.75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-card .value { font-size: 1.4rem; font-weight: 700; color: var(--primary); margin-top: 0.2rem; }
+  .stat-card .sub { font-size: 0.7rem; color: var(--gray); margin-top: 0.2rem; }
+
+  .people-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .person-card { flex: 1; min-width: 120px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; text-align: center; }
+  .person-card .icon { font-size: 1.8rem; }
+  .person-card .label { font-size: 0.8rem; color: var(--gray); margin-top: 0.3rem; }
+  .person-card .value { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  th, td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--primary-light); font-size: 0.8rem; text-transform: uppercase; color: var(--primary); }
+  td { font-size: 0.9rem; }
+  tr:last-child td { border-bottom: none; }
+
+  .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; }
+  .highlight-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .highlight-card img { width: 100%; height: 140px; object-fit: cover; }
+  .highlight-card .caption { padding: 0.6rem; font-size: 0.85rem; }
+
+  .others { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
+  .others ul { list-style: none; }
+  .others li { padding: 0.3rem 0; font-size: 0.9rem; }
+  .others li::before { content: "•"; color: var(--primary); margin-right: 0.5rem; font-weight: 700; }
+
+  .link { color: var(--primary); text-decoration: underline; word-break: break-all; }
+
+  @media (max-width: 600px) { .stats-grid { grid-template-columns: 1fr 1fr; } .header h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<div class="infographic">
+
+  <div class="header">
+    <h1>🔔 Txirrin</h1>
+  </div>
+
+  <!-- LANGUAGE TOGGLE -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" data-lang="eu">EU</button>
+    <button class="lang-btn" data-lang="es">ES</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+
+  <div class="year-tabs">
+    <div class="year-tab active" data-year="2025">2025</div>
+    <!-- ADD NEW YEAR TABS HERE -->
+  </div>
+
+  <!-- ═══════════ 2025 ═══════════ -->
+  <div class="year-panel active" id="year-2025">
+
+    <!-- PEOPLE -->
+    <div class="section">
+      <div class="section-title" data-eu="👥 Pertsonak" data-es="👥 Personas" data-en="👥 People">👥 Pertsonak</div>
+      <div class="people-row">
+        <div class="person-card"><div class="icon">🚲</div><div class="label" data-eu="Ziklistak" data-es="Ciclistas" data-en="Cyclists">Ziklistak</div><div class="value">4</div></div>
+        <div class="person-card"><div class="icon">💰</div><div class="label" data-eu="Inbertitzaileak" data-es="Inversores" data-en="Investors">Inbertitzaileak</div><div class="value">6</div></div>
+        <div class="person-card"><div class="icon">⚙️</div><div class="label" data-eu="Admin" data-es="Admin" data-en="Admin">Admin</div><div class="value">1</div></div>
+        <div class="person-card"><div class="icon">🛡️</div><div class="label" data-eu="Babeslea" data-es="Guardián" data-en="Guardian">Babeslea</div><div class="value">1</div></div>
+      </div>
+    </div>
+
+    <!-- USAGE -->
+    <div class="section">
+      <div class="section-title" data-eu="📊 Erabilera" data-es="📊 Uso" data-en="📊 Usage">📊 Erabilera</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label" data-eu="Egunak" data-es="Días" data-en="Days">Egunak</div><div class="value">8</div></div>
+        <div class="stat-card"><div class="label" data-eu="TXI ordaindua / suntsitua" data-es="TXI pagado / quemado" data-en="TXI paid / burnt">TXI ordaindua / suntsitua</div><div class="value">8</div></div>
+        <div class="stat-card"><div class="label" data-eu="TXI zirkulazioan" data-es="TXI en circulación" data-en="TXI in circulation">TXI zirkulazioan</div><div class="value">77</div></div>
+        <div class="stat-card"><div class="label" data-eu="€ ordainduak" data-es="€ pagados" data-en="€ paid">€ ordainduak</div><div class="value">0</div></div>
+      </div>
+      <p style="margin-top:0.8rem; font-size:0.85rem; color:var(--gray);">
+        <span data-eu="Jabeen banaketa:" data-es="Distribución de holders:" data-en="Holders distribution:">Jabeen banaketa:</span>
+        <a class="link" href="https://gnosisscan.io/token/0x6c6611244547a6e9aacfba8744115ca1076756fc?tab=holders" target="_blank">gnosisscan.io → holders</a>
+      </p>
+    </div>
+
+    <!-- TXI MARKET -->
+    <div class="section">
+      <div class="section-title" data-eu="💱 TXI Merkatua" data-es="💱 Mercado TXI" data-en="💱 TXI Market">💱 TXI Merkatua</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label" data-eu="TXI salduak" data-es="TXI vendidos" data-en="TXI sold">TXI salduak</div><div class="value">10</div></div>
+        <div class="stat-card"><div class="label" data-eu="Balio maximoa" data-es="Precio máximo" data-en="Highest price">Balio maximoa</div><div class="value">4.80 €</div></div>
+        <div class="stat-card"><div class="label" data-eu="Balio minimoa" data-es="Precio mínimo" data-en="Lowest price">Balio minimoa</div><div class="value">4.50 €</div></div>
+        <div class="stat-card"><div class="label" data-eu="Balio batez bestekoa" data-es="Precio medio" data-en="Average price">Balio batez bestekoa</div><div class="value">4.53 €</div></div>
+      </div>
+    </div>
+
+    <!-- BALANCES -->
+    <div class="section">
+      <div class="section-title" data-eu="💶 Saldoak" data-es="💶 Saldos" data-en="💶 Balances">💶 Saldoak</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label" data-eu="€ mantenduta" data-es="€ retenidos" data-en="€ held">€ mantenduta</div><div class="value">160</div></div>
+        <div class="stat-card"><div class="label" data-eu="€ gastatuta" data-es="€ gastados" data-en="€ spent">€ gastatuta</div><div class="value">—</div><div class="sub" data-eu="detailea ezarri" data-es="detallar" data-en="TBD">detailea ezarri</div></div>
+      </div>
+    </div>
+
+    <!-- INVESTORS -->
+    <div class="section">
+      <div class="section-title" data-eu="📈 Inbertitzaileak" data-es="📈 Inversores" data-en="📈 Investors">📈 Inbertitzaileak</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label" data-eu="ROI maximoa" data-es="ROI máximo" data-en="Highest ROI">ROI maximoa</div><div class="value">2.33%</div></div>
+        <div class="stat-card"><div class="label" data-eu="ROI minimoa" data-es="ROI mínimo" data-en="Lowest ROI">ROI minimoa</div><div class="value">0.00%</div></div>
+        <div class="stat-card"><div class="label" data-eu="ROI batez bestekoa" data-es="ROI medio" data-en="Average ROI">ROI batez bestekoa</div><div class="value">—</div><div class="sub" data-eu="detailea ezarri" data-es="detallar" data-en="TBD">detailea ezarri</div></div>
+      </div>
+    </div>
+
+    <!-- ASSEMBLIES -->
+    <div class="section">
+      <div class="section-title" data-eu="🗳️ Biltzarrok" data-es="🗳️ Asambleas" data-en="🗳️ Assemblies">🗳️ Biltzarrok</div>
+      <div class="stats-grid" style="grid-template-columns: 1fr 2fr;">
+        <div class="stat-card"><div class="label" data-eu="Biltzarrak eginak" data-es="Asambleas realizadas" data-en="Assemblies held">Biltzarrak eginak</div><div class="value">1</div></div>
+        <div style="display:flex; align-items:center; font-size:0.9rem; color:var(--gray);">
+          <span data-eu="Erabakien erregistroa:" data-es="Registro de decisiones:" data-en="Decision log:">Erabakien erregistroa:</span>
+          <span class="link" style="margin-left:0.3rem;">[linka gehitu]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIGHLIGHTS -->
+    <div class="section">
+      <div class="section-title" data-eu="⭐ Nabarmentzakoenak" data-es="⭐ Destacados" data-en="⭐ Highlights">⭐ Nabarmentzakoenak</div>
+      <div class="highlights">
+        <div class="highlight-card">
+          <img src="bilbao-bilbao.jpg" alt="Bilbao Bilbao">
+          <div class="caption">Bilbao Bilbao</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTHERS -->
+    <div class="section">
+      <div class="section-title" data-eu="📋 Bestelakoak" data-es="📋 Otros" data-en="📋 Others">📋 Bestelakoak</div>
+      <div class="others">
+        <ul>
+          <li><strong data-eu="Erregistro juridikoa:" data-es="Registro legal:" data-en="Legal registration:">Erregistro juridikoa:</strong> <em data-eu="ezarri" data-es="pendiente" data-en="TBD">ezarri</em></li>
+          <li><strong data-eu="Aurkezpenak:" data-es="Presentaciones:" data-en="Presentations:">Aurkezpenak:</strong> <span data-eu="Entzunaldia Dave-kin, Plentzia" data-es="Entrevista con Dave, Plentzia" data-en="Interview with Dave, Plentzia">Entzunaldia Dave-kin, Plentzia</span></li>
+          <li><strong data-eu="Sarekatzea:" data-es="Networking:" data-en="Networking:">Sarekatzea:</strong> CSN, HUMANS, Alberto, Custodia</li>
+          <li><strong data-eu="Laguntza:" data-es="Apoyo:" data-en="Support:">Laguntza:</strong> <span data-eu="Sendotzen (ez), Social Power (?), Social Factory (?)" data-es="Sendotzen (no), Social Power (?), Social Factory (?)" data-en="Sendotzen (no), Social Power (?), Social Factory (?)">Sendotzen (ez), Social Power (?), Social Factory (?)</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /year-2025 -->
+
+  <!-- ⬇️ ADD NEW YEAR: copy a .year-panel, change id, add tab -->
+
+</div>
+
+<script>
+  // Year tabs
+  document.querySelectorAll('.year-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.year-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('year-' + tab.dataset.year).classList.add('active');
+    });
+  });
+
+  // Language toggle
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-eu]').forEach(el => {
+        if (el.dataset[lang]) el.textContent = el.dataset[lang];
+      });
+    });
+  });
+</script>
+</body>
+</html>   
